@@ -1,0 +1,9 @@
+selenium>=4.15
+pytest>=7.4
+pytest-html>=4.1
+pytest-check>=2.2
+pytest-rerunfailures>=12.0
+requests>=2.31
+Faker>=20.0
+behave>=1.2.6
+behave-html-formatter>=0.9

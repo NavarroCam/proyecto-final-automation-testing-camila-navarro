@@ -1,0 +1,19 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Caché de Python y pytest
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Reportes, capturas y logs: se generan en cada ejecución
+reports/*
+!reports/.gitkeep
+logs/*
+!logs/.gitkeep
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
