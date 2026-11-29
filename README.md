@@ -29,19 +29,45 @@ y registra cada paso en un log.
 ## Estructura
 
 ```text
-├── .github/workflows/ci.yml   # pipeline de CI
-├── datos/                     # datos de prueba: login.csv, productos.json
-├── features/                  # escenarios BDD (Behave) y sus steps
-├── logs/                      # un log por ejecución (se genera al ejecutar)
-├── pages/                     # Page Objects: login, inventario, carrito, checkout
-├── reports/                   # report.html y screenshots/ (se generan al ejecutar)
-├── tests/                     # tests de UI
-├── tests_api/                 # tests de API
-├── tests_behave/              # ejecuta Behave desde Pytest
-├── utils/                     # datos, logger, navegador y hooks (capturas y reporte)
+proyecto-final-automation-testing-camila-navarro/
+├── .github/workflows/ci.yml     # pipeline de CI (GitHub Actions)
+├── datos/                       # datos de prueba externos
+│   ├── login.csv
+│   └── productos.json
+├── features/                    # escenarios BDD (Behave)
+│   ├── steps/                   # código de cada paso Gherkin
+│   ├── environment.py           # hooks: navegador y capturas
+│   ├── login.feature
+│   └── carrito.feature
+├── logs/                        # un log por ejecución (se genera al ejecutar)
+├── pages/                       # Page Objects
+│   ├── base_page.py             # esperas y reintentos comunes
+│   ├── login_page.py
+│   ├── inventory_page.py
+│   ├── cart_page.py
+│   └── checkout_page.py
+├── reports/                     # report.html y screenshots/ (se generan al ejecutar)
+├── tests/                       # tests de UI
+│   ├── test_login.py
+│   ├── test_inventario.py
+│   ├── test_carrito.py
+│   ├── test_checkout.py
+│   └── test_logout.py
+├── tests_api/                   # tests de API
+│   ├── conftest.py              # URL base y fixtures de API
+│   └── test_posts_api.py
+├── tests_behave/                # ejecuta Behave desde Pytest
+├── utils/
+│   ├── datos.py                 # lectores de CSV/JSON y Faker
+│   ├── logger.py                # logger
+│   ├── navegador.py             # crea Chrome
+│   ├── hook_screenshot.py       # captura en fallos
+│   └── hook_reporte.py          # título del reporte HTML
+├── .gitignore
 ├── behave.ini
-├── conftest.py                # fixtures y registro de los hooks de utils/
-├── pytest.ini                 # opciones, reporte y markers
+├── conftest.py                  # fixtures y registro de los hooks de utils/
+├── pytest.ini                   # opciones, reporte y markers
+├── README.md
 └── requirements.txt
 ```
 
