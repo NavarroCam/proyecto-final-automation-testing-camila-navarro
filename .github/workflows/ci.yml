@@ -1,0 +1,53 @@
+name: CI Proyecto Final
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:        # permite correrlo a mano desde la pestaña Actions
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest  # trae Google Chrome instalado
+    env:
+      HEADLESS: "1"         # Chrome sin ventana (ver utils/navegador.py)
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Instalar Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip         # reutiliza las dependencias entre ejecuciones
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Crear carpetas de salida
+        run: mkdir -p reports/screenshots logs
+
+      - name: Tests UI + API (Pytest)
+        run: pytest tests/ tests_api/
+
+      - name: Escenarios BDD (Behave)
+        if: always()         # corre aunque fallen los tests de Pytest
+        run: behave -f pretty -f json -o reports/behave.json -f html -o reports/behave.html
+
+      - name: Subir reportes y capturas
+        if: always()         # sube la evidencia también cuando algo falla
+        uses: actions/upload-artifact@v4
+        with:
+          name: reportes
+          path: reports/
+          retention-days: 90
+
+      - name: Subir logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: logs
+          path: logs/
+          retention-days: 90
