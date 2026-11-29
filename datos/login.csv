@@ -1,0 +1,8 @@
+usuario,clave,debe_funcionar,mensaje_esperado,descripcion
+standard_user,secret_sauce,True,,usuario valido
+problem_user,secret_sauce,True,,usuario con fallas de UI
+performance_glitch_user,secret_sauce,True,,usuario con demora simulada
+locked_out_user,secret_sauce,False,this user has been locked out,usuario bloqueado
+usuario_malo,clave_mala,False,Username and password do not match,credenciales invalidas
+,secret_sauce,False,Username is required,usuario vacio
+standard_user,,False,Password is required,clave vacia
